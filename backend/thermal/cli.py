@@ -9,10 +9,10 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import importlib.resources
 import logging
 import os
 import re
-import shutil
 import stat
 import subprocess
 import sys
@@ -25,22 +25,27 @@ from .config import Config, load_config
 from .rules import DEFAULT_THRESHOLDS
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG = REPO_ROOT / "config" / "hosts.yaml"
-
-
-def _example_hosts() -> Path:
-    """Locate ``hosts.example.yaml`` in a checkout or next to the CWD."""
-    for base in (REPO_ROOT, Path.cwd()):
-        candidate = base / "config" / "hosts.example.yaml"
-        if candidate.is_file():
-            return candidate
-    return REPO_ROOT / "config" / "hosts.example.yaml"
-
-NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 
 
 def _default_config() -> str:
-    return os.environ.get("THERMAL_CONFIG") or str(DEFAULT_CONFIG)
+    """$THERMAL_CONFIG, else ./config/hosts.yaml, else the checkout's copy."""
+    env = os.environ.get("THERMAL_CONFIG")
+    if env:
+        return env
+    local = Path.cwd() / "config" / "hosts.yaml"
+    if local.is_file():
+        return str(local)
+    repo = REPO_ROOT / "config" / "hosts.yaml"
+    return str(repo if repo.is_file() else local)
+
+
+def example_config_text() -> str:
+    """The annotated starter config, shipped as package data."""
+    return importlib.resources.files("thermal").joinpath("data/hosts.example.yaml").read_text(
+        encoding="utf-8"
+    )
+
+NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 
 
 @contextlib.contextmanager
@@ -73,13 +78,8 @@ def cmd_init(args: argparse.Namespace) -> int:
     if target.exists() and not args.force:
         print(f"{target} already exists; pass --force to overwrite")
         return 1
-    example = _example_hosts()
-    if not example.is_file():
-        print(f"missing example config: {example}")
-        return 1
-
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(example, target)
+    target.write_text(example_config_text(), encoding="utf-8")
     print(f"wrote {target}")
 
     env_file = target.parent / "ntfy.env"

@@ -1,0 +1,87 @@
+# Thermal dashboard configuration.
+#
+# Copy this file to `config/hosts.yaml` (or run `thermalctl init`) and edit it.
+# Everything here is optional except `hosts`; the defaults are shown so you can
+# delete what you do not need.
+
+# How often the collector polls each host, in seconds. 15 s is the default and
+# the UI is tuned for it; values below 5 are rejected.
+poll_interval_s: 15
+
+# Days of raw samples kept in SQLite. Older samples are rolled into 1-minute
+# buckets hourly and then deleted.
+retention_days: 30
+
+# SQLite file. Inside the container /data is a named volume, so this survives
+# rebuilds. THERMAL_DB overrides it.
+db_path: /data/thermal.db
+
+# One entry per machine. `name` is the id used in URLs, events and the UI.
+hosts:
+  - name: gpu-01
+    ssh:
+      # Address the dashboard container can reach. A LAN address is typical;
+      # a Tailscale/WireGuard name works too.
+      host: 192.0.2.11
+      # Account with nvidia-smi on PATH and passwordless `sudo ipmitool`.
+      user: thermal
+      # Private key, mounted read-only into the container at /secrets.
+      key: /secrets/collector_ed25519
+    # Optional out-of-band fan/board readings. Remove or set to null to skip.
+    # bmc:
+    #   host: 192.0.2.21
+    #   user: ADMIN
+    #   password_env: GPU01_IPMI_PASSWORD  # env var, never the password itself
+
+  - name: gpu-02
+    ssh:
+      host: 192.0.2.12
+      user: thermal
+      key: /secrets/collector_ed25519
+    bmc: null
+
+# Workload labels: first match wins against the command line of each process
+# holding a GPU (as reported by `nvidia-smi --query-compute-apps` plus `ps`).
+# Anything unmatched shows as "Unassigned".
+workload_labels:
+  - match: '(?i)served-model-name\s+llama'
+    label: Llama 3.3 70B
+  - match: '(?i)served-model-name\s+qwen'
+    label: Qwen2.5 32B
+
+# Fan labels matching these regexes are exempt from the fan_stuck rule.
+steady_fans:
+  - '(?i)pump'
+  - '(?i)usb4'
+  - '(?i)m\.2'
+
+# Overrides for the rule thresholds. Every key is optional; the values below
+# are the defaults. Temps are Celsius, ratios are fractions of the learned
+# baseline.
+thresholds: {}
+#   fan_dead_polls: 2          # polls without any RPM before fan_dead
+#   fan_stuck_pct: 5.0         # RPM change considered "not moving"
+#   fan_stuck_gpu_c: 80.0      # only care about stuck fans above this GPU temp
+#   fan_low_ratio: 0.75
+#   fan_high_ratio: 1.25
+#   gpu_hot_delta_c: 5.0       # hotter than its siblings
+#   memjct_hot_delta_c: 6.0
+#   gpu_abs_warn_c: 83.0
+#   gpu_abs_hot_c: 90.0
+#   memjct_abs_warn_c: 95.0
+#   memjct_abs_hot_c: 105.0
+#   stale_polls: 3             # missed polls before host_stale
+#   window_s: 900              # rule evaluation window
+#   clear_after_s: 300         # how long a condition must clear before closing
+
+notify:
+  # Base URL in the pushed message, so a phone tap opens the dashboard.
+  dashboard_url: https://dashboard.example.com
+  ntfy:
+    enabled: true
+    # Self-hosted or ntfy.sh. NTFY_URL and NTFY_TOPIC override these.
+    server: https://ntfy.example.com
+    topic: thermal-alerts
+    # The publish token is never stored here: set NTFY_TOKEN in the
+    # environment (compose reads it from config/ntfy.env). An empty token
+    # disables push at runtime.

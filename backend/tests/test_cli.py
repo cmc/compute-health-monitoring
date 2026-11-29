@@ -11,10 +11,15 @@ from thermal import cli
 
 @pytest.fixture
 def example_config(tmp_path: Path) -> Path:
-    source = Path(cli._example_hosts())
     target = tmp_path / "hosts.yaml"
-    target.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    target.write_text(cli.example_config_text(), encoding="utf-8")
     return target
+
+
+def test_shipped_example_matches_the_repo_copy():
+    """config/hosts.example.yaml is the documented file; keep it in sync."""
+    repo = Path(__file__).resolve().parents[2] / "config" / "hosts.example.yaml"
+    assert repo.read_text(encoding="utf-8") == cli.example_config_text()
 
 
 def test_version(capsys):

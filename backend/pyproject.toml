@@ -24,6 +24,9 @@ test = [
 [project.scripts]
 thermalctl = "thermal.cli:main"
 
+[tool.setuptools.package-data]
+thermal = ["data/*.yaml"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["thermal*"]
