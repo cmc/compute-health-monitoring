@@ -1,0 +1,72 @@
++VCORE_0         | 1.064      | Volts      | ok    | na        | na        | na        | 1.648     | 1.728     | 1.800     
++VCORE_1         | 0.872      | Volts      | ok    | na        | na        | na        | 1.648     | 1.728     | 1.800     
++VSOC            | 0.872      | Volts      | ok    | na        | na        | na        | 1.432     | 1.496     | 1.560     
++VDDIO           | 1.088      | Volts      | ok    | na        | na        | na        | 1.648     | 1.728     | 1.800     
++VDD_11_S3       | 1.100      | Volts      | ok    | na        | na        | na        | 1.870     | 1.960     | 2.040     
++CHIPSET_1.8V    | 1.870      | Volts      | ok    | na        | na        | na        | 1.980     | 2.070     | 2.160     
++CHIPSET_1.05V   | 1.056      | Volts      | ok    | na        | na        | na        | 1.098     | 1.152     | 1.200     
++12V             | 12.000     | Volts      | ok    | 9.600     | 10.200    | 10.800    | 13.200    | 13.800    | 14.400    
++5V              | 4.848      | Volts      | ok    | 4.008     | 4.248     | 4.512     | 5.496     | 5.760     | 6.000     
++3.3V            | 3.216      | Volts      | ok    | 2.640     | 2.800     | 2.976     | 3.632     | 3.792     | 3.968     
++5VSB            | 4.848      | Volts      | ok    | 4.008     | 4.248     | 4.512     | 5.496     | 5.760     | 6.000     
++3.3VSB          | 3.280      | Volts      | ok    | 2.640     | 2.800     | 2.976     | 3.632     | 3.792     | 3.968     
+VBAT             | 3.120      | Volts      | ok    | 2.400     | 2.560     | 2.704     | 3.632     | 3.792     | 3.968     
+CPU Package Temp | 71.000     | degrees C  | ok    | na        | na        | na        | 93.000    | 94.000    | 95.000    
+TR1 Temperature  | na         | degrees C  | na    | na        | na        | na        | 100.000   | 100.000   | 100.000   
+LAN Temp         | 51.000     | degrees C  | ok    | na        | na        | na        | 93.000    | 96.000    | 99.000    
+DIMMA1_Temp      | 46.000     | degrees C  | ok    | na        | na        | na        | 81.000    | 83.000    | 85.000    
+DIMMB1_Temp      | 45.000     | degrees C  | ok    | na        | na        | na        | 81.000    | 83.000    | 85.000    
+DIMMC1_Temp      | 45.000     | degrees C  | ok    | na        | na        | na        | 81.000    | 83.000    | 85.000    
+DIMMD1_Temp      | 42.000     | degrees C  | ok    | na        | na        | na        | 81.000    | 83.000    | 85.000    
+DIMME1_Temp      | 42.000     | degrees C  | ok    | na        | na        | na        | 81.000    | 83.000    | 85.000    
+DIMMF1_Temp      | 42.000     | degrees C  | ok    | na        | na        | na        | 81.000    | 83.000    | 85.000    
+DIMMG1_Temp      | 41.000     | degrees C  | ok    | na        | na        | na        | 81.000    | 83.000    | 85.000    
+DIMMH1_Temp      | 40.000     | degrees C  | ok    | na        | na        | na        | 81.000    | 83.000    | 85.000    
+PCIE01 Temp      | 38.000     | degrees C  | ok    | na        | na        | na        | 90.000    | 95.000    | 100.000   
+PCIE02 Temp      | 43.000     | degrees C  | ok    | na        | na        | na        | 90.000    | 95.000    | 100.000   
+PCIE03 Temp      | 64.000     | degrees C  | ok    | na        | na        | na        | 90.000    | 95.000    | 100.000   
+PCIE04 Temp      | 63.000     | degrees C  | ok    | na        | na        | na        | 90.000    | 95.000    | 100.000   
+PCIE05 Temp      | 55.000     | degrees C  | ok    | na        | na        | na        | 90.000    | 95.000    | 100.000   
+PCIE06 Temp      | na         | degrees C  | na    | na        | na        | na        | 90.000    | 95.000    | 100.000   
+PCIE07 Temp      | 51.000     | degrees C  | ok    | na        | na        | na        | 90.000    | 95.000    | 100.000   
+CPU_FAN          | 2400.000   | RPM        | ok    | 0.000     | 360.000   | 360.000   | na        | na        | na        
+CPU_OPT          | 2040.000   | RPM        | ok    | 0.000     | 360.000   | 360.000   | na        | na        | na        
+CHA_FAN1         | na         |            | na    | 0.000     | 360.000   | 360.000   | na        | na        | na        
+CHA_FAN2         | na         |            | na    | 0.000     | 360.000   | 360.000   | na        | na        | na        
+CHA_FAN3         | na         |            | na    | 0.000     | 360.000   | 360.000   | na        | na        | na        
+CHA_FAN4         | na         |            | na    | 0.000     | 360.000   | 360.000   | na        | na        | na        
+CHA_FAN5         | na         |            | na    | 0.000     | 360.000   | 360.000   | na        | na        | na        
+W_PUMP+          | 3240.000   | RPM        | ok    | 0.000     | 360.000   | 360.000   | na        | na        | na        
+USB4_FAN         | 4440.000   | RPM        | ok    | na        | na        | na        | na        | na        | na        
+VRME_HS_FAN      | 0.000      | RPM        | ok    | na        | na        | na        | na        | na        | na        
+VRMW_HS_FAN      | 0.000      | RPM        | ok    | na        | na        | na        | na        | na        | na        
+M.2_FAN          | 4200.000   | RPM        | ok    | na        | na        | na        | na        | na        | na        
+PSU1 Power In    | na         | Watts      | na    | na        | na        | na        | na        | na        | na        
+PSU2 Power In    | na         | Watts      | na    | na        | na        | na        | na        | na        | na        
+PSU1 Power Out   | na         | Watts      | na    | na        | na        | na        | 1700.000  | 2000.000  | 2300.000  
+PSU2 Power Out   | na         | Watts      | na    | na        | na        | na        | 760.000   | 800.000   | 840.000   
+PSU1 Temp        | na         | degrees C  | na    | na        | na        | na        | 50.000    | 50.000    | 63.000    
+PSU2 Temp        | na         | degrees C  | na    | na        | na        | na        | 50.000    | 50.000    | 63.000    
+PSU1 Voltage     | na         | Volts      | na    | na        | na        | na        | na        | na        | na        
+PSU2 Voltage     | na         | Volts      | na    | na        | na        | na        | na        | na        | na        
+PSU1 FAN         | na         | RPM        | na    | na        | na        | na        | na        | na        | na        
+PSU2 FAN         | na         | RPM        | na    | na        | na        | na        | na        | na        | na        
+PSU1 Current     | na         | Amps       | na    | na        | na        | na        | na        | na        | na        
+PSU2 Current     | na         | Amps       | na    | na        | na        | na        | na        | na        | na        
+PSU1 Slow FAN1   | na         | discrete   | na    | na        | na        | na        | na        | na        | na        
+PSU2 Slow FAN1   | na         | discrete   | na    | na        | na        | na        | na        | na        | na        
+PSU1 AC Lost     | na         | discrete   | na    | na        | na        | na        | na        | na        | na        
+PSU2 AC Lost     | na         | discrete   | na    | na        | na        | na        | na        | na        | na        
+PSU1 Over Temp   | na         | discrete   | na    | na        | na        | na        | na        | na        | na        
+PSU2 Over Temp   | na         | discrete   | na    | na        | na        | na        | na        | na        | na        
+PSU1 Detect      | 0x2        | discrete   | 0x0280| na        | na        | na        | na        | na        | na        
+PSU2 Detect      | 0x2        | discrete   | 0x0280| na        | na        | na        | na        | na        | na        
+PSU1 Over Curr   | na         | discrete   | na    | na        | na        | na        | na        | na        | na        
+PSU2 Over Curr   | na         | discrete   | na    | na        | na        | na        | na        | na        | na        
+CPU_ECC          | 0x40       | discrete   | 0x4080| na        | na        | na        | na        | na        | na        
+Memory_Train_ERR | 0x0        | discrete   | 0x0080| na        | na        | na        | na        | na        | na        
+BIOS OOB         | 0x0        | discrete   | 0x0080| na        | na        | na        | na        | na        | na        
+CPU_Hardware     | 0x0        | discrete   | 0x0080| na        | na        | na        | na        | na        | na        
+Mem_Hardware     | 0x0        | discrete   | 0x0080| na        | na        | na        | na        | na        | na        
+PCIE_Hardware    | 0x0        | discrete   | 0x0080| na        | na        | na        | na        | na        | na        
+Watchdog2        | 0x0        | discrete   | 0x0080| na        | na        | na        | na        | na        | na        

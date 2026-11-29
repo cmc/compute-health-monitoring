@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+__pycache__/
+.env
+.superpowers/
+.venv/
+frontend/dist/
+config/secrets/
+config/ntfy.env
+*.db
+*.egg-info/

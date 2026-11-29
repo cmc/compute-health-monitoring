@@ -1,0 +1,5 @@
+Unable to determine the device handle for GPU2: 0000:21:00.0: Unknown Error
+GPU-59ee8161-f0ef-75ea-3030-e90f3d61421f, 7659, VLLM::Worker_TP0, 94252
+GPU-443209e7-e9a3-5110-6bf4-980a466d547c, 7753, VLLM::Worker_TP1, 94346
+GPU-a22ad24b-a957-851d-db3c-90e3f651a6e8, 7887, VLLM::Worker_TP2, 94346
+GPU-3c08e81a-da4d-3cd7-1f05-41653d114aa7, 7995, VLLM::Worker_TP3, 93962

@@ -1,0 +1,18 @@
+   9869    8527 /usr/bin/python3 /usr/local/bin/vllm serve /model --served-model-name qwen3.8-flash-next --host 0.0.0.0 --port 5006 --tensor-parallel-size 2 --engram-config {"cpu_offload": true} --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --max-model-len 262144 
+   9887    8552 /usr/bin/python3 /usr/local/bin/vllm serve /model --served-model-name llama-v41-flash --host 0.0.0.0 --port 5005 --data-parallel-size 4 --enable-expert-parallel --tokenizer-mode llama_v41 --reasoning-parser llama_v41 --enable-auto-tool-choice --tool-call-parser llama_v41 
+  13625    9887 VLLM::DPCoordinator
+  14562    9887 VLLM::EngineCore_DP0
+  14563    9887 VLLM::EngineCore_DP1
+  14564    9887 VLLM::EngineCore_DP2
+  14568    9887 VLLM::EngineCore_DP3
+  14569    9887 VLLM::APIServer_0
+  14570    9887 VLLM::APIServer_1
+  14571    9887 VLLM::APIServer_2
+  14572    9887 VLLM::APIServer_3
+  15083    9869 VLLM::EngineCore
+  15882   14568 VLLM::Worker_DP3_EP3
+  15885   14564 VLLM::Worker_DP2_EP2
+  15886   14563 VLLM::Worker_DP1_EP1
+  15887   14562 VLLM::Worker_DP0_EP0
+  16843   15083 VLLM::Worker_TP0
+  17347   15083 VLLM::Worker_TP1

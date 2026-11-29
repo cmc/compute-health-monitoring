@@ -1,0 +1,48 @@
+# Thermal dashboard hosts and collection settings.
+# The SSH key path is inside the container: /secrets is mounted read-only from
+# the operator's config directory on the dashboard host. The ntfy token comes from the NTFY_TOKEN env var;
+# NTFY_URL and NTFY_TOPIC may override the values below.
+
+poll_interval_s: 15
+retention_days: 30
+
+hosts:
+  - name: gpu-01
+    ssh:
+      host: 192.0.2.11
+      user: thermal
+      key: /secrets/collector_ed25519
+    bmc: null
+  - name: gpu-02
+    ssh:
+      host: 192.0.2.12
+      user: thermal
+      key: /secrets/collector_ed25519
+    bmc: null
+
+# First match wins, matched against the `vllm serve` command line.
+workload_labels:
+  - match: '(?i)served-model-name\s+llama'
+    label: Llama 3.3 70B
+  # gpu-02 GPU5 serves this smaller utility model; keep it ahead of the
+  # generic qwen rule because the first matching rule wins.
+  - match: '(?i)served-model-name\s+mistral-small-24b'
+    label: Mistral Small 24B (utility)
+  - match: '(?i)served-model-name\s+qwen'
+    label: Qwen2.5 32B
+
+# Fans matching these regexes are exempt from fan_stuck.
+steady_fans:
+  - '(?i)pump'
+  - '(?i)usb4'
+  - '(?i)m\.2'
+
+# Rule threshold overrides; see config/hosts.example.yaml for the keys.
+thresholds: {}
+
+notify:
+  dashboard_url: https://dashboard.example.ts.net:8445
+  ntfy:
+    enabled: true
+    server: https://dashboard.example.ts.net:8095
+    topic: thermal
