@@ -1,4 +1,4 @@
-   6998    6548 /usr/bin/python3 /usr/local/bin/vllm serve /model --served-model-name qwen3.8-flash-next --host 0.0.0.0 --port 5007 --tensor-parallel-size 4 --pipeline-parallel-size 1 --decode-context-parallel-size 1 --dtype bfloat16 --quantization fp8 --kv-cache-dtype fp8 --gpu-memory-utilization 0
+   6998    6548 /usr/bin/python3 /usr/local/bin/vllm serve /model --served-model-name qwen2.5-32b --host 0.0.0.0 --port 5007 --tensor-parallel-size 4 --pipeline-parallel-size 1 --decode-context-parallel-size 1 --dtype bfloat16 --quantization fp8 --kv-cache-dtype fp8 --gpu-memory-utilization 0
    7566    6998 VLLM::EngineCore
    7659    7566 VLLM::Worker_TP0
    7753    7566 VLLM::Worker_TP1

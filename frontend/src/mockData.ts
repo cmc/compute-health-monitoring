@@ -389,20 +389,20 @@ export const mockSensors: Sensor[] = [
 const GPU_NAME = 'NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition';
 
 const GPU_01_UUIDS = [
-  'GPU-8f4cb9ff-607e-0fbe-1523-22712a2b8ed1',
-  'GPU-ca875113-7e13-ee3b-b494-2cd60ce2b8f8',
-  'GPU-f5b7ff95-6434-12ef-6c60-59c1c6c03211',
-  'GPU-b0b44505-01b1-59f2-6005-bec1098e8929',
-  'GPU-b204a70f-8b9e-eb12-b925-21520a8b96b1',
-  'GPU-1d9893d9-4d09-45c4-093f-12036b051cd3',
+  'GPU-b8756943-7480-50ef-aedd-c199ca7b9239',
+  'GPU-76fcafac-cc3d-55a7-9812-7852094727ae',
+  'GPU-9f82b6d5-9963-5137-aadd-17dcc5e9356a',
+  'GPU-b8d215b1-d523-5d38-a4b2-1d43507cd263',
+  'GPU-876e9413-cfd0-58ee-8365-a68b633c202e',
+  'GPU-cae62c98-5ec6-57e5-ac19-fb1742c9bbe3',
 ];
 
 const GPU_02_UUIDS = [
-  'GPU-59ee8161-f0ef-75ea-3030-e90f3d61421f',
-  'GPU-443209e7-e9a3-5110-6bf4-980a466d547c',
-  'GPU-a22ad24b-a957-851d-db3c-90e3f651a6e8',
-  'GPU-3c08e81a-da4d-3cd7-1f05-41653d114aa7',
-  'GPU-1e0be17b-25e7-461c-43f7-4ba63cd1b2c9',
+  'GPU-d9f545c2-15ba-560f-9ce4-7f3abde836d7',
+  'GPU-33e6c315-2188-5d88-ac6f-78adf6d85919',
+  'GPU-0ffe275d-12a4-5859-bb96-a14456d396d1',
+  'GPU-da058950-f9cb-5500-a530-d9a6c65ca6be',
+  'GPU-cda3ac1f-7beb-505e-97c0-1978d26ff302',
 ];
 
 /** GET /api/gpus sample, mirroring backend/tests/fixtures/*.nvidia_gpu_v2.txt. */

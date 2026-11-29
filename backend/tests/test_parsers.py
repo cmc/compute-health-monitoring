@@ -42,7 +42,7 @@ def rules():
 def test_gpu_identity_and_labels_v2():
     readings, gpus, _ = parse_nvidia_gpus(fixture_text("gpu-01.nvidia_gpu_v2.txt"))
 
-    assert gpus[0].uuid == "GPU-8f4cb9ff-607e-0fbe-1523-22712a2b8ed1"
+    assert gpus[0].uuid == "GPU-b8756943-7480-50ef-aedd-c199ca7b9239"
     assert gpus[0].name.startswith("NVIDIA RTX PRO 6000")
 
     core = by_key(readings)["gpu0.core"]
@@ -297,10 +297,10 @@ def test_compute_apps_ignores_non_csv_lines():
     apps = parse_compute_apps(fixture_text("gpu-02.nvidia_apps.txt"))
 
     assert apps == {
-        "GPU-59ee8161-f0ef-75ea-3030-e90f3d61421f": [7659],
-        "GPU-443209e7-e9a3-5110-6bf4-980a466d547c": [7753],
-        "GPU-a22ad24b-a957-851d-db3c-90e3f651a6e8": [7887],
-        "GPU-3c08e81a-da4d-3cd7-1f05-41653d114aa7": [7995],
+        "GPU-d9f545c2-15ba-560f-9ce4-7f3abde836d7": [7659],
+        "GPU-33e6c315-2188-5d88-ac6f-78adf6d85919": [7753],
+        "GPU-0ffe275d-12a4-5859-bb96-a14456d396d1": [7887],
+        "GPU-da058950-f9cb-5500-a530-d9a6c65ca6be": [7995],
     }
 
 

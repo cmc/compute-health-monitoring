@@ -267,7 +267,7 @@ Goal: highlight a hot GPU and see *what it is working on*, e.g. the OpenCode ses
 Design hook: a `ContextSource` interface returning intervals `{host, workload_label, start_ts, end_ts, title, source}`,
 stored in a `job_context` table and joined to GPUs through the workload label. The first source would poll the
 OpenCode/OpenChamber server for **busy sessions and their model/provider** (provider ids such as
-`gpu-01-llama-v41-flash` and `gpu-01-qwen38-flash-next` already identify the zone) and record each busy session's title.
+`gpu-01-llama-3.3-70b` and `gpu-01-qwen2.5-32b` already identify the zone) and record each busy session's title.
 The UI then shows the session titles in the workload lane and in tile tooltips. The exact OpenCode API calls are
 specified in the phase-2 spec. v1 only guarantees that workload labels are stable keys to join on.
 
@@ -312,7 +312,7 @@ These facts come from live captures (`backend/tests/fixtures/`). Where they conf
 
 **Workload labels**
 - Process names are `VLLM::Worker_*`, so the label comes from the **nearest ancestor command line containing `vllm serve`**, by walking `ps -eo pid=,ppid=,args=`.
-- Label rules match against that command line, e.g. `--served-model-name llama-v41-flash` → "Llama 3.3 70B".
+- Label rules match against that command line, e.g. `--served-model-name llama-3.3-70b` → "Llama 3.3 70B".
 - Current live state: GPU Node 1 GPU0–3 run Llama (DP4/EP), GPU Node 1 GPU4–5 run Qwen2.5 (TP2), GPU Node 2 GPU0, 1, 3 and 4 run Qwen2.5 (TP4), and GPU Node 2 GPU5 is idle.
 
 **IPMI sensors (ASRock Rack style)**

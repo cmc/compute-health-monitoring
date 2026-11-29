@@ -30,7 +30,7 @@ export interface HostZones {
   zones: Zone[];
 }
 
-const DEEPSEEK = 'Llama 3.3 70B';
+const LLAMA = 'Llama 3.3 70B';
 const QWEN = 'Qwen2.5 32B';
 const UNASSIGNED = 'Unassigned';
 const IDLE = 'Idle';
@@ -39,7 +39,7 @@ const CHASSIS = 'Chassis cooling';
 
 /** The order requested for workload zones, then everything else. */
 export function workloadRank(label: string): number {
-  if (label === DEEPSEEK) return 0;
+  if (label === LLAMA) return 0;
   if (label === QWEN) return 1;
   if (label === UNASSIGNED) return 100;
   if (label === IDLE) return 101;
